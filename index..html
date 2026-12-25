@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vacation Tracker</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--sf:#fff;--bd:#e3e5f0;--tx:#1c1f33;--mu:#6c7191;--ac:#6a5af0;--acs:#eeecff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sf)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.back{border:1px solid var(--bd);border-radius:8px;padding:6px 12px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#f5a524}
+.top b{font-weight:600}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 56px)}
+aside{background:var(--sf);border-right:1px solid var(--bd);padding:14px 12px}
+.sec{font-size:11px;letter-spacing:.08em;color:var(--mu);margin:14px 10px 8px;text-transform:uppercase}
+nav button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:9px 12px;border-radius:8px;color:var(--mu);font:inherit;cursor:pointer;text-align:left}
+nav button:hover{background:#f6f6fb}
+nav button.on{background:var(--acs);color:var(--ac);font-weight:600}
+nav i{font:500 12px "JetBrains Mono",monospace;font-style:normal}
+.leg{display:grid;gap:6px;padding:0 10px;font-size:12.5px;color:var(--mu)}
+main{padding:20px 28px 48px;min-width:0}
+.sub{color:var(--mu);margin:0}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--bd);margin:16px 0 20px}
+.tabs button{border:0;background:none;padding:10px 0;color:var(--mu);font:inherit;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs .on{color:var(--ac);border-color:var(--ac);font-weight:600}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 14px;font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label span{display:block;font-size:11px;letter-spacing:.08em;color:var(--mu);text-transform:uppercase;margin-bottom:6px}
+input,select{width:100%;height:38px;border:1px solid var(--bd);border-radius:8px;padding:0 12px;background:#fafaff;color:var(--tx);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:500 24px "JetBrains Mono",monospace}
+.stat span{color:var(--mu);font-size:12.5px}
+.ah{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ah h3{margin:0;font-size:15px;font-weight:600}
+.ah small{color:var(--mu);margin-left:8px;font-size:12.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:3px 11px;font-size:12.5px;background:#fafaff}
+.chip b{font:500 13px "JetBrains Mono",monospace}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{font-size:11px;letter-spacing:.06em;color:var(--mu);text-transform:uppercase;font-weight:500;text-align:left;padding:6px 10px;border-bottom:1px solid var(--bd)}
+td{padding:10px;border-bottom:1px solid #eef0f7;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-family:"JetBrains Mono",monospace;font-weight:500}
+.p{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500}
+.Booked{background:#dde9fb;color:#1c4fb8}.Ongoing{background:#fff0bd;color:#7a5200}.Completed{background:#d8f1e0;color:#1d6a38}.Pending{background:#ffe4cf;color:#9c4a0b}.Rejected{background:#fbd9d9;color:#a11d1d}
+.ap{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;margin-right:4px;border:1px solid transparent}
+.A{background:#e6f5ea;color:#1d6a38}.N{background:#f1f2f7;color:#8a8fa8}.P{background:#ffe9d6;color:#9c4a0b}.R{background:#fbd9d9;color:#a11d1d}
+.yr{color:var(--mu);font-size:12px}
+.empty{color:var(--mu);padding:8px 0}
+.foot{color:var(--mu);font-size:12px;margin-top:8px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--bd)}nav{display:flex;gap:6px;overflow-x:auto}nav button{width:auto;white-space:nowrap;gap:8px}.sec,.leg{display:none}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+.lw{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lc{width:100%;max-width:400px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:28px}
+.lc h1{font-size:20px;margin:0 0 4px}.lc p{color:var(--mu);margin:0 0 20px}
+.lc label{display:block;margin-bottom:14px}
+.btn{height:40px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:600 14px Inter,sans-serif;padding:0 18px;cursor:pointer}
+.btn.w{width:100%}.btn.o{background:var(--sf);color:var(--tx);border:1px solid var(--bd);height:34px;font-weight:500;padding:0 12px}
+.err{color:#a11d1d;background:#fdeaea;border-radius:8px;padding:8px 12px;margin-top:12px;font-size:13px}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--mu);font-size:13px}
+.rb{background:var(--acs);color:var(--ac);border-radius:999px;padding:2px 10px;font-weight:600;font-size:12px;text-transform:capitalize}
+</style></head>
+<body>
+<div id="login" class="lw" hidden><form class="lc" id="lf"><h1>Vacation Tracker</h1><p>Sign in with the email and password you were given.</p>
+<label><span>Email</span><input id="em" type="email" autocomplete="username" required></label>
+<label><span>Password</span><input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="btn w" id="lb" type="submit">Sign in</button><div class="err" id="lerr" hidden></div></form></div>
+<div id="app" hidden>
+<header class="top"><span class="dot"></span><b>Vacation Tracker</b><div class="me"><span id="who"></span><span class="rb" id="role"></span><button class="btn o" id="so">Sign out</button></div></header>
+<div class="shell">
+<aside><div class="sec">Teams</div><nav id="nav"></nav>
+<div class="sec">Status colors</div>
+<div class="leg"><span><i class="p Booked">Booked</i> all approved, upcoming</span><span><i class="p Ongoing">Ongoing</i> in progress</span><span><i class="p Completed">Completed</i> ended</span><span><i class="p Pending">Pending</i> waiting for approval</span></div></aside>
+<main>
+<p class="sub">Live data from the vacation database. Vacation Days Used counts paid days only.</p>
+<div class="err" id="aerr" hidden></div>
+<div class="tabs" id="tabs"><button data-t="s" class="on">Schedule</button><button data-t="m">Summary</button></div>
+<section class="card"><h2>Filters</h2><div class="fields">
+<label><span>Agent</span><input id="q" type="search" placeholder="Search by name"></label>
+<label><span>Vacation year</span><select id="yr"><option value="agent">Each agent’s setting</option><option value="0">Current year</option><option value="1">Previous year</option><option value="a">All years</option></select></label>
+<label><span>Status</span><select id="st"><option value="">All statuses</option><option>Booked</option><option>Ongoing</option><option>Completed</option><option>Pending</option><option>Rejected</option></select></label></div></section>
+<div class="stats" id="stats"></div><div id="out"></div>
+<p class="foot">A vacation belongs to the vacation year its start date falls in.</p>
+</main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://uwnjhvwygoqsnouiowui.supabase.co",SB_KEY="sb_publishable_SLmGirHisq1as1AEhJ3Vcw_G7QcRbHL";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s),today=(t=>new Date(t.getFullYear(),t.getMonth(),t.getDate()))(new Date());
+const st={team:"",q:"",yr:"agent",s:"",tab:"s"};let DB=null,ME=null;
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fd=(d,y)=>d.toLocaleDateString("en-GB",y?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"});
+const VIEW={"Current year":0,"Previous year":1,"2 years ago":2,"All years":"a"};
+function msg(el,t){el.textContent=t;el.hidden=!t}
+// ---- calculations (same rules as the spreadsheet) ----
+function autoHol(s,days,off){let n=0;for(let i=0;i<30;i++){const e=iso(add(s,days+off+n-1));let c=0;for(const d of DB.hol)if(d>=iso(s)&&d<=e)c++;if(c==n)break;n=c}return n}
+function calc(v){const s=pd(v.start_date),hol=v.holidays_override!=null?v.holidays_override:autoHol(s,v.vacation_days,v.days_off),cal=v.vacation_days+v.days_off+hol,u=Math.min(+v.unpaid_days,v.vacation_days);return{s,e:add(s,cal-1),hol,cal,u,paid:v.vacation_days-u}}
+const yStart=(d,a)=>d.getFullYear()-(d<new Date(d.getFullYear(),a.year_start_month-1,a.year_start_day)?1:0);
+const yLab=(y,a)=>a.year_start_month==1&&a.year_start_day==1?""+y:y+"/"+(y+1);
+function stat(ap,s,e){if(ap.some(x=>x.status=="Rejected"))return["Rejected",""];const p=ap.filter(x=>x.status=="Pending");if(p.length)return["Pending",p.map(x=>x.name).join(", ")];return[today<s?"Booked":today<=e?"Ongoing":"Completed",""]}
+function agentView(a){const set=a.year_start_month!=null,mode=st.yr=="agent"?VIEW[a.year_view]:st.yr=="a"?"a":+st.yr,cur=set?yStart(today,a):0;
+const rows=(DB.vac.get(a.id)||[]).map(v=>{const c=calc(v),y=set?yStart(c.s,a):0,inY=!set||mode=="a"||y==cur-mode,ap=DB.apv.get(v.id)||[],[stt,who]=stat(ap,c.s,c.e);return{v,c,ap,stt,who,inY,y:set?yLab(y,a):""}});
+const inY=rows.filter(r=>r.inY);return{a,rows:inY.filter(r=>!st.s||r.stt==st.s),all:rows.length,paid:inY.reduce((n,r)=>n+r.c.paid,0),un:inY.reduce((n,r)=>n+r.c.u,0),n:inY.length,lab:!set?"Year start not set":mode=="a"?"All years":yLab(cur-mode,a)}}
+function view(){const out=[];DB.teams.forEach(t=>{if(st.team&&st.team!=t.id)return;DB.ag.filter(a=>a.team_id==t.id&&a.active&&a.name.toLowerCase().includes(st.q)).forEach(a=>out.push({...agentView(a),team:t.name}))});return out}
+// ---- drawing ----
+const NAMES=()=>DB.ap.map(x=>x.name);
+function nav(){const n=$("#nav");n.textContent="";[["","All agents",DB.ag.filter(a=>a.active).length],...DB.teams.map(t=>[t.id,t.name,DB.ag.filter(a=>a.team_id==t.id&&a.active).length])].forEach(x=>{const b=h("button",st.team==x[0]?"on":"",x[1]);b.append(h("i","",x[2]));b.onclick=()=>{st.team=x[0];draw()};n.append(b)})}
+function pills(ap){const w=h("span");ap.forEach(x=>{const c={Approved:"A","Not required":"N",Pending:"P",Rejected:"R"}[x.status],p=h("span","ap "+c,x.name);p.title=x.name+": "+x.status.toLowerCase();w.append(p)});return w}
+function sched(v){const box=h("div");v.forEach(x=>{const c=h("section","card"),hd=h("div","ah"),l=h("div"),n=h("h3","",x.a.name);n.append(h("small","",x.team+(x.a.note?" · "+x.a.note:"")));l.append(n);hd.append(l);const ch=h("div","chips");[["Paid days used",x.paid],["Unpaid",x.un],["Vacation year",x.lab]].forEach(k=>{const s=h("span","chip",k[0]+" ");s.append(h("b","",k[1]));ch.append(s)});hd.append(ch);c.append(hd);
+if(!x.rows.length)c.append(h("div","empty",x.all?"No vacations in this view.":"No vacations recorded yet."));else{const w=h("div","tw"),tb=h("table"),th=h("tr");["Month","Period","Vacation days","Days off","Holidays","Paid used","Unpaid","Approvals","Status","Year"].forEach(k=>th.append(h("th","",k)));tb.append(th);
+x.rows.forEach(z=>{const tr=h("tr");[z.c.s.toLocaleDateString("en-GB",{month:"long",year:"numeric"}),fd(z.c.s)+" – "+fd(z.c.e,1)].forEach(k=>tr.append(h("td","",k)));[z.v.vacation_days,z.v.days_off,z.c.hol,z.c.paid,z.c.u].forEach(k=>tr.append(h("td","n",k)));const ta=h("td");ta.append(pills(z.ap));tr.append(ta);const ts=h("td"),p=h("span","p "+z.stt,z.stt);if(z.who)p.title="Waiting for: "+z.who;ts.append(p);if(z.who)ts.append(h("span","yr"," "+z.who));tr.append(ts);tr.append(h("td","yr",z.y));tb.append(tr)});w.append(tb);c.append(w)}box.append(c)});return box}
+function summ(v){const c=h("section","card"),w=h("div","tw"),tb=h("table"),th=h("tr");["Agent","Team","Vacation year starts","Year shown","Vacations","Paid days used","Unpaid days"].forEach(k=>th.append(h("th","",k)));tb.append(th);
+v.forEach(x=>{const tr=h("tr"),a=x.a;[a.name,x.team,a.year_start_month?fd(new Date(2000,a.year_start_month-1,a.year_start_day)):"Not set",x.lab].forEach(k=>tr.append(h("td","",k)));[x.n,x.paid,x.un].forEach(k=>tr.append(h("td","n",k)));tb.append(tr)});w.append(tb);c.append(w);return c}
+function draw(){nav();const v=view(),all=v.flatMap(x=>x.rows),cnt=k=>all.filter(r=>r.stt==k).length,S=$("#stats");S.textContent="";
+[["Agents shown",v.length],["Ongoing now",cnt("Ongoing")],["Booked",cnt("Booked")],["Pending approval",cnt("Pending")]].forEach(k=>{const e=h("div","stat");e.append(h("b","",k[1]),h("span","",k[0]));S.append(e)});
+const o=$("#out");o.textContent="";o.append(st.tab=="s"?sched(v):summ(v));if(!v.length)o.append(h("div","empty","No agents match your search."))}
+// ---- loading data (the database only answers when you are logged in) ----
+async function load(){
+const q=(t,o)=>{let r=sb.from(t).select("*");return o?r.order(o):r};
+const R=await Promise.all([q("teams","position"),q("approvers","position"),q("agents","position"),q("vacations","start_date"),q("vacation_approvals"),q("holidays"),sb.from("profiles").select("id,email,role")]);
+const bad=R.find(r=>r.error);if(bad)throw new Error(bad.error.message);
+const[te,ap,ag,vc,va,ho,pr]=R.map(r=>r.data);te.sort((a,b)=>a.position-b.position);ap.sort((a,b)=>a.position-b.position);ag.sort((a,b)=>a.position-b.position);vc.sort((a,b)=>a.start_date<b.start_date?-1:1);
+const apn=new Map(ap.map(a=>[a.id,a])),vac=new Map(),apv=new Map();
+vc.forEach(v=>{(vac.get(v.agent_id)||vac.set(v.agent_id,[]).get(v.agent_id)).push(v)});
+va.forEach(x=>{const a=apn.get(x.approver_id);if(a)(apv.get(x.vacation_id)||apv.set(x.vacation_id,[]).get(x.vacation_id)).push({name:a.name,pos:a.position,status:x.status})});
+apv.forEach(l=>l.sort((a,b)=>a.pos-b.pos));
+DB={teams:te,ap,ag,vac,apv,hol:ho.map(x=>x.day)};
+const me=pr.find(p=>p.id==ME.id);return me?me.role:null}
+async function show(session){
+if(!session){ME=null;$("#app").hidden=true;$("#login").hidden=false;return}
+ME=session.user;$("#login").hidden=true;$("#app").hidden=false;$("#who").textContent=ME.email;
+try{const role=await load();if(!role){$("#out").textContent="";msg($("#aerr"),"Your login is not set up for this tool yet. Ask an admin to give you access.");$("#stats").textContent="";return}
+msg($("#aerr"),"");const r=$("#role");r.textContent=role;draw()}catch(e){msg($("#aerr"),"Could not load the data: "+e.message)}}
+$("#lf").onsubmit=async e=>{e.preventDefault();msg($("#lerr"),"");const b=$("#lb");b.disabled=true;b.textContent="Signing in…";
+const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});b.disabled=false;b.textContent="Sign in";if(error)msg($("#lerr"),"Sign-in failed: "+error.message)};
+$("#so").onclick=()=>sb.auth.signOut();
+$("#q").oninput=e=>{st.q=e.target.value.trim().toLowerCase();DB&&draw()};$("#yr").onchange=e=>{st.yr=e.target.value;DB&&draw()};$("#st").onchange=e=>{st.s=e.target.value;DB&&draw()};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));DB&&draw()});
+sb.auth.onAuthStateChange((ev,s)=>{if(ev=="INITIAL_SESSION"||ev=="SIGNED_IN"||ev=="SIGNED_OUT")setTimeout(()=>show(s),0)});
+</script></body></html>
